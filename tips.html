@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Természetjárók Klubja – Tippek & túra-kalkulátor</title>
+    <meta name="description" content="Gyakorlati tippek túrázóknak és interaktív túra-kalkulátor, amely segít felmérni egy útvonal nehézségét.">
+    <meta name="author" content="Vezeték Név">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="images/favicon.png" type="image/png">
+</head>
+<body data-page="tips">
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">T</div>
+            <div class="logo-text">
+                <span>Természetjárók Klubja</span>
+                <span>lépésről lépésre a hegyek felé</span>
+            </div>
+        </a>
+
+        <button class="nav-toggle" aria-label="Menü megnyitása">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="main-nav">
+            <a href="index.html" data-page="home">Kezdőlap</a>
+            <a href="trails.html" data-page="trails">Útvonalak</a>
+            <a href="tips.html" data-page="tips">Tippek &amp; kalkulátor</a>
+            <a href="contact.html" data-page="contact">Kapcsolat</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">Tippek biztonságos túrázáshoz</h1>
+                <p class="section-subtitle">
+                    Néhány alapelv, ami segít abban, hogy a túrázás élmény legyen, ne küzdelem.
+                    Alább pedig egy interaktív kalkulátor, amivel megbecsülheted egy tervezett túra idejét és nehézségét.
+                </p>
+            </div>
+
+            <div class="tips-layout">
+                <div>
+                    <ul class="tip-list">
+                        <li>
+                            <h3>1. Ismerd a saját szinted</h3>
+                            <p>
+                                Ha most kezdesz túrázni, válassz rövidebb, kevés szintemelkedéssel járó útvonalat,
+                                és figyeld meg, mennyire fáradsz el.
+                            </p>
+                        </li>
+                        <li>
+                            <h3>2. Nézd meg az időjárást</h3>
+                            <p>
+                                Indulás előtt mindig ellenőrizd a várható időjárást.
+                                Viharveszély vagy extrém meleg esetén inkább halaszd a túrát.
+                            </p>
+                        </li>
+                        <li>
+                            <h3>3. Tervezd meg a felszerelést</h3>
+                            <p>
+                                Kényelmes cipő, vízálló rétegek, elég víz és némi tartalék étel:
+                                ezek alap dolgok, amiket ne hagyj otthon.
+                            </p>
+                        </li>
+                        <li>
+                            <h3>4. Szólj valakinek, hova mész</h3>
+                            <p>
+                                Mindig adj le „útitervet” valakinek: hol túrázol, mikor indulsz, mikorra térsz vissza.
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Saját interaktív program: túra-kalkulátor -->
+                <aside class="calc-card" aria-labelledby="calc-title">
+                    <h3 id="calc-title">Túra nehézség &amp; idő kalkulátor</h3>
+                    <p style="font-size:0.9rem;color:#4a5568;margin-top:0;">
+                        Add meg a tervezett távot, szintemelkedést és tempót – a kalkulátor
+                        segít megbecsülni a túra várható idejét és nehézségét.
+                    </p>
+
+                    <form id="hike-calculator" novalidate>
+                        <div class="calc-grid">
+                            <div class="form-row">
+                                <label for="distanceKm">Táv (km)</label>
+                                <input type="number" id="distanceKm" name="distanceKm" min="1" step="0.5" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="elevationGain">Szintemelkedés (m)</label>
+                                <input type="number" id="elevationGain" name="elevationGain" min="0" step="10" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="pace">Átlagos tempód</label>
+                                <select id="pace" name="pace">
+                                    <option value="3.5">Lassú séta (~3.5 km/h)</option>
+                                    <option value="4.0" selected>Kényelmes tempó (~4 km/h)</option>
+                                    <option value="5.0">Gyorsabb tempó (~5 km/h)</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label for="backpackWeight">Hátizsák súlya (kg)</label>
+                                <input type="number" id="backpackWeight" name="backpackWeight" min="0" step="1" value="5">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="terrain">Terep jellege</label>
+                            <select id="terrain" name="terrain">
+                                <option value="easy">Jól járható ösvény</option>
+                                <option value="mixed">Vegyes, köves szakaszokkal</option>
+                                <option value="technical">Meredek, technikás terep</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row" style="margin-top:0.5rem;">
+                            <button type="submit" class="btn btn-primary">Kalkuláció</button>
+                            <button type="button" id="resetCalc" class="btn btn-outline" style="margin-left:0.5rem;">
+                                Törlés
+                            </button>
+                        </div>
+
+                        <div id="calcResult" class="calc-result" aria-live="polite">
+                            Adj meg adatokat, majd kattints a „Kalkuláció” gombra.
+                        </div>
+                    </form>
+                </aside>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <div>© 2025 Természetjárók Klubja – minta oktatási projekt</div>
+        <div class="footer-links">
+            <a href="contact.html">Kapcsolat</a>
+        </div>
+    </div>
+</footer>
+
+<button class="back-to-top" aria-label="Vissza az oldal tetejére">↑</button>
+
+<script src="js/main.js"></script>
+<script src="js/hike-calculator.js"></script>
+</body>
+</html>
